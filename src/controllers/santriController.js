@@ -18,5 +18,17 @@ const getSantri = (req, res) => {
   const dataBaru = resBaru(santriModel, jurusanModel);
   return resSukses(res, 200, "Data santri ditemukan", dataBaru);
 };
+function addSantri(req, res) {
+  const { nama, jurusan_id, alamat } = req.body;
 
-export { getSantri };
+  const dataBaru = {
+    id: santriModel.length + 1,
+    nama,
+    jurusan_id,
+    alamat,
+  };
+  santriModel.push(dataBaru);
+  return resSukses(res, 201, "Data santri berhasil di tambahkan", dataBaru);
+}
+
+export { getSantri, addSantri };

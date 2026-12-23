@@ -18,11 +18,15 @@ const getSantri = (req, res) => {
   const dataBaru = resBaru(santriModel, jurusanModel);
   return resSukses(res, 200, "Data santri ditemukan", dataBaru);
 };
+
 function addSantri(req, res) {
   const { nama, jurusan_id, alamat } = req.body;
 
+  // kalau data array objek nya habis atau ke id tidak ada maka ini akan menghasilkan 0
+  const idBaru =
+    santriModel.length > 0 ? Math.max(...santriModel.map((e) => e.id)) : 0;
   const dataBaru = {
-    id: santriModel.length + 1,
+    id: idBaru + 1,
     nama,
     jurusan_id,
     alamat,
@@ -32,10 +36,10 @@ function addSantri(req, res) {
 }
 
 function deleteSantri(req, res) {
-  const id  = Number(req.params.id);
+  const id = Number(req.params.id);
   const ketemu = santriModel.findIndex((e) => e.id === id);
 
-  santriModel.splice(ketemu,1);
+  santriModel.splice(ketemu, 1);
   return resSukses(res, 200, "Data berhasil di hapus", null);
 }
 

@@ -4,6 +4,7 @@ import routerSantri from "./routes/santriRoute.js";
 const app = express();
 const PORT = 3000;
 
+app.use(express.json())
 app.use("/api/jurusan", routerJurusan);
 app.use("/api/santri", routerSantri);
 

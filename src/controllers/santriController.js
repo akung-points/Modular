@@ -31,4 +31,12 @@ function addSantri(req, res) {
   return resSukses(res, 201, "Data santri berhasil di tambahkan", dataBaru);
 }
 
-export { getSantri, addSantri };
+function deleteSantri(req, res) {
+  const id  = Number(req.params.id);
+  const ketemu = santriModel.findIndex((e) => e.id === id);
+
+  santriModel.splice(ketemu,1);
+  return resSukses(res, 200, "Data berhasil di hapus", null);
+}
+
+export { getSantri, addSantri, deleteSantri };

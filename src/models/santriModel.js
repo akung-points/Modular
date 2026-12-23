@@ -12,7 +12,7 @@ const santriModel = [
     alamat: "Semarang",
   },
   {
-    id: 1,
+    id: 3,
     nama: "Rasya Rafkhar",
     jurusan_id: 3,
     alamat: "Kapuas",

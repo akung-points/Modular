@@ -1,5 +1,6 @@
 import { resGagal } from "../utils/response.js";
 import jurusanModel from "../models/jurusanModel.js";
+import santriModel from "../models/santriModel.js";
 
 const validasiAddSantri = (req, res, next) => {
   const { nama, jurusan_id, alamat } = req.body;
@@ -26,4 +27,14 @@ const cekId = (req, res, next) => {
   }
   next();
 };
-export { validasiAddSantri, cekId };
+
+const cekIdSantri = (req, res, next) => {
+  const id = Number(req.params.id);
+  const cocok = santriModel.find((e) => e.id === id);
+  if (!cocok) {
+    return resGagal(res, 404, "Maaf, data santri tidak ditemukan");
+  }
+  next();
+};
+
+export { validasiAddSantri, cekId, cekIdSantri };

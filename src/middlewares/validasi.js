@@ -37,4 +37,16 @@ const cekIdSantri = (req, res, next) => {
   next();
 };
 
-export { validasiAddSantri, cekId, cekIdSantri };
+const cekUpdate = (req, res, next) => {
+  // butuh id yang sesuai
+  const id = Number(req.params.id);
+  // buat kondisi juka data id tidak ditemukan
+  const ketemu = santriModel.findIndex((e) => e.id === id);
+  if (ketemu === -1) {
+    return resGagal(res, 404, "Maaf, data tidak ditemukan");
+  }
+  req.idKetemu = ketemu;
+  next();
+};
+
+export { validasiAddSantri, cekId, cekIdSantri, cekUpdate };

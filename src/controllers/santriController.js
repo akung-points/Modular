@@ -14,6 +14,25 @@ const resBaru = (santri, jurusan) => {
     };
   });
 };
+
+const resChall = (santri, jurusan) => {
+  return santri.map((san) => {
+    const jurus = jurusan.find((e) => e.id === san.jurusan_id);
+    return {
+      id: san.id,
+      nama: san.nama,
+      jurusan: jurus,
+      nama_jurusan: jurus ? jurus.jurusan : "",
+      alamat: san.alamat,
+    };
+  });
+};
+
+const chall = (req, res) => {
+  const dataBaru = resChall(santriModel, jurusanModel);
+  return resSukses(res, 200, "Challenge", dataBaru);
+};
+
 const getSantri = (req, res) => {
   const dataBaru = resBaru(santriModel, jurusanModel);
   return resSukses(res, 200, "Data santri ditemukan", dataBaru);
@@ -43,4 +62,35 @@ function deleteSantri(req, res) {
   return resSukses(res, 200, "Data berhasil di hapus", null);
 }
 
-export { getSantri, addSantri, deleteSantri };
+const search = (req, res) => {
+  // simulasi nyari data santri berdasarkan nama
+  const key = req.query.keyword;
+  // disini letak fungsi nya buat eksekusi proses tersbut
+  // karena disini menggunakan array objek, maka harus spesifik pada key nama
+  const ketemu = santriModel.filter((santri) => {
+    return santri.nama.toLowerCase().includes(key.toLowerCase());
+  });
+  return resSukses(res, 200, "Filter data santri", ketemu);
+};
+
+const updateSantri = (req, res) => {
+  const ketemu = req.idKetemu;
+  // tangkap req body
+  const { nama, jurusan_id, alamat } = req.body;
+  // setelah ini akan pakai kondisi yang ada pada middleware validasi inputSantri
+  // eksekusi proses update dengan PUT
+
+  // siapkan format data baru
+  const dataBaru = {
+    id: santriModel[ketemu].id,
+    nama,
+    jurusan_id,
+    alamat,
+  };
+
+  // eksekusi update data disini nih letaknya
+  santriModel[ketemu] = dataBaru;
+  return resSukses(res, 200, "Data berhasil di ubah", dataBaru);
+};
+
+export { getSantri, addSantri, deleteSantri, search, updateSantri, chall };

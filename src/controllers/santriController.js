@@ -93,4 +93,9 @@ const updateSantri = (req, res) => {
   return resSukses(res, 200, "Data berhasil di ubah", dataBaru);
 };
 
-export { getSantri, addSantri, deleteSantri, search, updateSantri, chall };
+const hitungSantri = (req, res) => {
+  const total = santriModel.length;
+  return resSukses(res,200,"Berikut total data jurusan", total)
+}
+
+export { getSantri, addSantri, deleteSantri, search, updateSantri, chall,hitungSantri };
